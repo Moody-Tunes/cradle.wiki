@@ -1,6 +1,6 @@
 This guide will document how to run a pen test against moodytunes using [OWASP ZAP](https://www.owasp.org/index.php/OWASP_Zed_Attack_Proxy_Project)
 
-# Download ZAP
+## Download ZAP
 
 [Download ZAP](https://github.com/zaproxy/zaproxy/wiki/Downloads) from their downloads index for the operating system you are executing ZAP against. Follow the guide on how to setup ZAP as a MITM with your browser, at the very least you'll need to configure your browser to go through the ZAP proxy (running on localhost:8080) and install the ZAP certificate.
 
