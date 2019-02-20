@@ -12,6 +12,8 @@ In order for ZAP to access the application, it will need a logged-in user sessio
 
 See this [StackOverflow question](https://stackoverflow.com/questions/31516420/adding-authentication-in-zap-tool-to-attack-a-url) for the steps needed to set the session context appropriately.
 
+NOTE: You might need to add the session cookie name mtdj is using to set the session id. If for some reason ZAP is not properly the passing sessionid in the context, you might need to add the session cookie name defined in  the mtdj application config to ZAP's HTTP Session token definitons under `Tools > Options > HTTP Sessions > Default session tokens`
+
 ## Launch Scan
 
 Once you've setup ZAP and created the context session, you can then launch a ZAP scan against your moodytunes instance. Navigate to the Quick Start tab in ZAP and enter the fully qualified domain name (protocol, hostname, and TLD) for the instance of moodytunes you are testing and hit the Attack button. This will start a ZAP spider scan of the instance being targeted to find URLs for the site, and then start an Active Scan of the found URLs. To configure ZAP to send attack traffic data, set the mode in ZAP to ATTACK Mode.
