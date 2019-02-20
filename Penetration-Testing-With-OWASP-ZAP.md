@@ -22,8 +22,16 @@ Once you've setup ZAP and created the context session, you can then launch a ZAP
 
 Note that this will test the front end site, and not hit any of the API endpoints for moodytunes. You'll need a separate attack scan for attacking the API endpoints. To accomplish this, follow these steps:
 
-1) Make sure `csrftoken` is included in the session tokens ZAP includes with requests. Also you'll definitely want to set the number of threads being used to 1 to avoid rate limits with the API.
+1) Make sure `csrftoken` is included in the session tokens ZAP includes with requests.
 
 2) When manually crawling through the site, make sure to hit the API through the browser so ZAP picks up the endpoints for the API in the moodytunes site. You can do this by visiting the browse and playlist pages and generating playlists for each page. You'll also need to vote on some songs to pickup the vote endpoint for each method
 
-3) Click the `tunes` endpoint under the moodytunes site and click Attack. This will launch a targeted attack against the backend endpoints
+3) Disable throttling in django-rest-framework by setting the following in your `local_personal` settings module:
+
+```python
+# Disable django-rest-framework throttling
+REST_FRAMEWORK['DEFAULT_THROTTLE_CLASSES'] = []
+REST_FRAMEWORK['DEFAULT_THROTTLE_RATES'] = []
+```
+
+4) Click the `tunes` endpoint under the moodytunes site and click Attack. This will launch a targeted attack against the backend endpoints
