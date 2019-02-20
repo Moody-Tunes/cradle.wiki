@@ -20,6 +20,8 @@ NOTE: You might need to add the session cookie name mtdj is using to set the ses
 
 Once you've setup ZAP and created the context session, you can then launch a ZAP scan against your moodytunes instance. Navigate to the Quick Start tab in ZAP and enter the fully qualified domain name (protocol, hostname, and TLD) for the instance of moodytunes you are testing and hit the Attack button. This will start a ZAP spider scan of the instance being targeted to find URLs for the site, and then start an Active Scan of the found URLs. To configure ZAP to send attack traffic data, set the mode in ZAP to ATTACK Mode.
 
+## Attacking API Endpoints
+
 Note that this will test the front end site, and not hit any of the API endpoints for moodytunes. You'll need a separate attack scan for attacking the API endpoints. To accomplish this, follow these steps:
 
 1) Make sure `csrftoken` is included in the session tokens ZAP includes with requests.
