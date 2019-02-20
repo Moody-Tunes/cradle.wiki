@@ -22,7 +22,7 @@ Once you've setup ZAP and created the context session, you can then launch a ZAP
 
 Note that this will test the front end site, and not hit any of the API endpoints for moodytunes. You'll need a separate attack scan for attacking the API endpoints. To accomplish this, follow these steps:
 
-1) Make sure `csrftoken` is included in the session tokens ZAP includes with requests
+1) Make sure `csrftoken` is included in the session tokens ZAP includes with requests. Also you'll definitely want to set the number of threads being used to 1 to avoid rate limits with the API.
 
 2) When manually crawling through the site, make sure to hit the API through the browser so ZAP picks up the endpoints for the API in the moodytunes site. You can do this by visiting the browse and playlist pages and generating playlists for each page. You'll also need to vote on some songs to pickup the vote endpoint for each method
 
