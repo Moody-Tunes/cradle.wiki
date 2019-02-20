@@ -12,11 +12,11 @@ NOTE: If you're running ZAP against a local instance of moodytunes, you'll need 
 
 In order for ZAP to access the application, it will need a logged-in user session to use in the context of the scan. This will ensure ZAP has a session it can use during its scan to view pages that require a logged in user to access. To do this you will need to configure the session ZAP is using for its scan.
 
-First, launch a browser through ZAP by clicking on the Browser button in the Quick Start window. Navigate to moodytunes instance you're testing in the browser and you should see the traffic being captures by ZAP in the History tab. If you don't see any History you need to forward your browse traffic through the ZAP localhost proxy from Step 1. If you get a certificate error, you need to enable unsafe SSL/TLS renrgation from Step 1.
+First, launch a browser through ZAP by clicking on the Browser button in the Quick Start window. Navigate to the moodytunes instance you're testing in the ZAP browser browser and you should see the traffic being captures by ZAP in the History tab. If you don't see any History you need to forward your browse traffic through the ZAP localhost proxy from Step 1. If you get a certificate error, you need to enable unsafe SSL/TLS renrgation from Step 1.
 
-Once you see the login page, you need to log in with your test user in the form. Then you can set the active session for the scan by setting the set session as the active one in ZAP. To do this, open the HTTP Sessions tab in ZAP by clicking `View > HTTP Sessions Tab`, select moodytunes.vm from the sites list, and enable the generated session by right clicking the session and clicking `Active` from the dropdown.
+Once you see the login page, you need to log into the site with your test user. Then you can set the active session for the scan by setting the site session as the active one in ZAP. To do this, open the HTTP Sessions tab in ZAP by clicking `View > HTTP Sessions Tab`, select moodytunes.vm from the sites list, and enable the generated session by right clicking the session and clicking `Active` from the dropdown.
 
-NOTE: If for some reason ZAP is not properly the passing sessionid in the context, you might need to add the session cookie name defined in  the mtdj application config to ZAP's HTTP Session token definitons under `Tools > Options > HTTP Sessions > Default session tokens`.
+NOTE: If for some reason ZAP is not properly passing the sessionid in the context, you might need to add the session cookie name defined in  the mtdj application config to ZAP's HTTP Session token definitons under `Tools > Options > HTTP Sessions > Default session tokens`.
 
 ## Launch Scan
 
@@ -24,11 +24,11 @@ Once you've setup ZAP and created the context session, you can then launch a ZAP
 
 ## Attacking API Endpoints
 
-Note that this will test the front end site, and not hit any of the API endpoints for moodytunes. You'll need a separate attack scan for attacking the API endpoints. To accomplish this, follow these steps:
+Note that this will only test the client side application, and not hit any of the API endpoints for the moodytunes backend. You'll need a separate attack scan for attacking the API endpoints. To accomplish this, follow these steps:
 
 1) Make sure `csrftoken` is included in the session tokens ZAP includes with requests.
 
-2) Setup the ZAP session as normal. When manually crawling through the site, make sure to hit the API through the browser so ZAP picks up the endpoints for the API in the moodytunes site. You can do this by visiting the browse and playlist pages and generating playlists for each page. You'll also need to vote on some songs to pickup the vote endpoint for each method
+2) Setup the ZAP session as normal. When manually crawling through the site, make sure to hit the API through the browser so ZAP picks up the endpoints for the API in the moodytunes site. You can do this by visiting the browse and playlist pages and generating playlists for each page. You'll also need to vote on some songs to pickup the vote endpoint.
 
 3) Disable throttling in django-rest-framework by setting the following settings (doing this locally is the easiest, as we can override the settings in local_personal.py):
 
