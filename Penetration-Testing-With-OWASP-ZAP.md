@@ -2,7 +2,7 @@ This guide will document how to run a pen test against moodytunes using [OWASP Z
 
 ## Download ZAP
 
-[Download ZAP](https://github.com/zaproxy/zaproxy/wiki/Downloads) from their downloads index for the operating system you are executing ZAP against. Follow the guide on how to setup ZAP as a MITM with your browser, at the very least you'll need to configure your browser to go through the ZAP proxy (running on localhost:8080) and install the ZAP SSL certificate on your machine.
+[Download ZAP](https://github.com/zaproxy/zaproxy/wiki/Downloads) from their downloads index for the operating system you have running on your attacking machines. Follow the guide on how to setup ZAP as a MITM with your browser,vyou'll need to configure your browser to go through the ZAP proxy (running on localhost:8080) and install the ZAP SSL certificate on your machine.
 
 NOTE: To avoid some false positives or if the load on your machine is too high during the ZAP scan, you might need to set ZAP to run in single threaded mode. You can do this by going to `Tool > Options > Active Scan` and setting the `Concurrent scanning threads per host` value to 1 on the slider.
 
