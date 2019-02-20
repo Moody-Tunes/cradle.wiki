@@ -2,19 +2,21 @@ This guide will document how to run a pen test against moodytunes using [OWASP Z
 
 ## Download ZAP
 
-[Download ZAP](https://github.com/zaproxy/zaproxy/wiki/Downloads) from their downloads index for the operating system you are executing ZAP against. Follow the guide on how to setup ZAP as a MITM with your browser, at the very least you'll need to configure your browser to go through the ZAP proxy (running on localhost:8080) and install the ZAP certificate.
+[Download ZAP](https://github.com/zaproxy/zaproxy/wiki/Downloads) from their downloads index for the operating system you are executing ZAP against. Follow the guide on how to setup ZAP as a MITM with your browser, at the very least you'll need to configure your browser to go through the ZAP proxy (running on localhost:8080) and install the ZAP SSL certificate on your machine.
 
-NOTE: To avoid some false positives, you might need to set ZAP to run in single threaded mode. You can do this by going to `Tool > Options > Active Scan` and setting the `Concurrent scanning threads per host` value to 1 on the slider.
+NOTE: To avoid some false positives or if the load on your machine is too high during the ZAP scan, you might need to set ZAP to run in single threaded mode. You can do this by going to `Tool > Options > Active Scan` and setting the `Concurrent scanning threads per host` value to 1 on the slider.
 
-NOTE: If you're running ZAP against a local instance of moodytunes, you'll need to enable unsafe SSL/TLS renegotiation in the ZAP application. This is because we use a self-signed SSL certificate in local development which will cause ZAP to fail when connecting to the server unless this setting is enabled.
+NOTE: If you're running ZAP against a local instance of moodytunes, you'll need to enable unsafe SSL/TLS renegotiation in the ZAP application. This is because we use a self-signed SSL certificate in local development which will cause ZAP to fail when connecting to the server unless this setting is enabled. You can find this setting in `Tools > Options > Certificate > Enable unsafe SSL/TLS renogation`. Make sure this checkbox is enabled.
 
 ## Create ZAP Session
 
-In order for ZAP to access the application, it will need a logged-in user session to use in the context of the scan. You can launch a browser through ZAP and log in with your test user through this browser. This should add the session cookies to ZAP under the HTTP Session cookies tab. You need to set this session as the active session in ZAP to use the session cookie in the scan context.
+In order for ZAP to access the application, it will need a logged-in user session to use in the context of the scan. This will ensure ZAP has a session it can use during its scan to view pages that require a logged in user to access. To do this you will need to configure the session ZAP is using for its scan.
 
-See this [StackOverflow question](https://stackoverflow.com/questions/31516420/adding-authentication-in-zap-tool-to-attack-a-url) for the steps needed to set the session context appropriately.
+First, launch a browser through ZAP by clicking on the Browser button in the Quick Start window. Navigate to moodytunes instance you're testing in the browser and you should see the traffic being captures by ZAP in the History tab. If you don't see any History you need to forward your browse traffic through the ZAP localhost proxy from Step 1. If you get a certificate error, you need to enable unsafe SSL/TLS renrgation from Step 1.
 
-NOTE: You might need to add the session cookie name mtdj is using to set the session id. If for some reason ZAP is not properly the passing sessionid in the context, you might need to add the session cookie name defined in  the mtdj application config to ZAP's HTTP Session token definitons under `Tools > Options > HTTP Sessions > Default session tokens`
+Once you see the login page, you need to log in with your test user in the form. Then you can set the active session for the scan by setting the set session as the active one in ZAP. To do this, open the HTTP Sessions tab in ZAP by clicking `View > HTTP Sessions Tab`, select moodytunes.vm from the sites list, and enable the generated session by right clicking the session and clicking `Active` from the dropdown.
+
+NOTE: If for some reason ZAP is not properly the passing sessionid in the context, you might need to add the session cookie name defined in  the mtdj application config to ZAP's HTTP Session token definitons under `Tools > Options > HTTP Sessions > Default session tokens`.
 
 ## Launch Scan
 
@@ -26,9 +28,9 @@ Note that this will test the front end site, and not hit any of the API endpoint
 
 1) Make sure `csrftoken` is included in the session tokens ZAP includes with requests.
 
-2) When manually crawling through the site, make sure to hit the API through the browser so ZAP picks up the endpoints for the API in the moodytunes site. You can do this by visiting the browse and playlist pages and generating playlists for each page. You'll also need to vote on some songs to pickup the vote endpoint for each method
+2) Setup the ZAP session as normal. When manually crawling through the site, make sure to hit the API through the browser so ZAP picks up the endpoints for the API in the moodytunes site. You can do this by visiting the browse and playlist pages and generating playlists for each page. You'll also need to vote on some songs to pickup the vote endpoint for each method
 
-3) Disable throttling in django-rest-framework by setting the following in your `local_personal` settings module:
+3) Disable throttling in django-rest-framework by setting the following settings (doing this locally is the easiest, as we can override the settings in local_personal.py):
 
 ```python
 # Disable django-rest-framework throttling
