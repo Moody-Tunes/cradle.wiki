@@ -1,5 +1,7 @@
 This guide will document how to run a pen test against moodytunes using [OWASP ZAP](https://www.owasp.org/index.php/OWASP_Zed_Attack_Proxy_Project)
 
+Advise you run the scan against a fresh instance of mtdj to ensure consistency. You can destroy and recreate your virtual machine to ensure that you're executing the scan against a virgin machine to test against. 
+
 ## Download ZAP
 
 [Download ZAP](https://github.com/zaproxy/zaproxy/wiki/Downloads) from their downloads index for the operating system you have running on your attacking machines. Follow the guide on how to setup ZAP as a MITM with your browser, you'll need to configure your network to go through the ZAP proxy (running on localhost:8080) and install the ZAP SSL certificate on your machine.
