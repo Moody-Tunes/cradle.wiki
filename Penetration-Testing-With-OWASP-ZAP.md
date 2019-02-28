@@ -20,6 +20,8 @@ Once you see the login page, you need to log into the site with your test user. 
 
 NOTE: If for some reason ZAP is not properly passing the sessionid in the context, you might need to add the session cookie name defined in  the mtdj application config to ZAP's HTTP Session token definitons under `Tools > Options > HTTP Sessions > Default session tokens`.
 
+NOTE: ZAP will spider the site to find URLs to attack. This will find most pages for the site, but any that do now have a link from a publicly accessible page will not be picked up by ZAP. You'll have to navigate to them manually to register them with ZAP.
+
 ## Launch Scan
 
 Once you've setup ZAP and created the context session, you can then launch a ZAP scan against your moodytunes instance. Navigate to the Quick Start tab in ZAP and enter the fully qualified domain name (protocol, hostname, and TLD) for the instance of moodytunes you are testing and hit the Attack button. This will start a ZAP spider scan of the instance being targeted to find URLs for the site, and then start an Active Scan of the found URLs. To configure ZAP to send attack traffic data, set the mode in ZAP to ATTACK Mode.
