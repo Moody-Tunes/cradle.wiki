@@ -1,6 +1,8 @@
 This guide will document how to run a pen test against moodytunes using [OWASP ZAP](https://www.owasp.org/index.php/OWASP_Zed_Attack_Proxy_Project)
 
-Advise you run the scan against a fresh instance of mtdj to ensure consistency. You can destroy and recreate your virtual machine to ensure that you're executing the scan against a virgin machine to test against. 
+Advise you run the scan against a fresh instance of mtdj to ensure consistency. You can destroy and recreate your virtual machine to ensure that you're executing the scan against a virgin machine to test against.
+
+Make sure to set DEBUG to False when running the application for pentesting, having debug mode turned on will report stack traces on SuspiciousOperation exceptions and cause ZAP to flag this as Information Leakage (and rightly so!) Having debug mode off will just return a generic 400 page.
 
 ## Download ZAP
 
