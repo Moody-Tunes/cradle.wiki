@@ -4,7 +4,7 @@ This page will document how to use Amazon Web Services to deploy, monitor, and m
 
 ### Prerequisites
 
-## Deployment
+### Deployment
 
 #### Spin up new server instance
 
