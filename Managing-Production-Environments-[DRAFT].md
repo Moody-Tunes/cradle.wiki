@@ -2,11 +2,11 @@ This page will document how to use Amazon Web Services to deploy, monitor, and m
 
 ## Configuration
 
-### Set DNS records for moodytunes
+1. Set DNS records for moodytunes
 
-### Spin up an EC2 instance
+2. Spin up an EC2 instance
 
-### Configure ansible inventory for new instance
+3. Configure ansible inventory for new instance
 
 ## Deployment
 
