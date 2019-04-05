@@ -12,13 +12,13 @@ This page will document how to use Amazon Web Services to deploy, monitor, and m
 
 *All deployments should take place on a dedicated server, not on a developer's laptop!* 
 
-### Configure ssh access to EC2 instance
+1. Configure ssh access to EC2 instance
 
-### Provision server with ansible
+2. Provision server with ansible
 
-### Test new deployment
+3. Test new deployment
 
-### Cutover traffic to new server
+4. Cutover traffic to new server
 
 ## Monitoring
 
