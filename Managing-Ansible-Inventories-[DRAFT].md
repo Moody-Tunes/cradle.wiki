@@ -15,14 +15,27 @@ example ansible_host=192.168.10.10 ansible_connection=ssh
 [webservers]
 example
 
-[prod:children]
+[app:children]
 webservers
 ```
 
-In this example inventory we've defined one host (example) and two groups (webservers and prod.) We set some variables for ansible on the host (ansible_host and ansible_connection) that will be picked up by ansible when running a playbook using this inventory. We then assign the host to the `webservers` group, and assign the `webservers` group to the `prod` group. Groups can be nested in other groups, configurations defined in children groups will always override parent group definitions.
+In this example inventory we've defined one host (example) and two groups (webservers and app.) We set some variables for ansible on the host (ansible_host and ansible_connection) that will be picked up by ansible when running a playbook using this inventory. We then assign the host to the `webservers` group, and assign the `webservers` group to the `prod` group. Groups can be nested in other groups, configurations defined in children groups will always override parent group definitions.
 
 The inventory file used by ansible can be set in the `ansible.cfg` file or passed as a command line argument: `ansible-playbook -i inventory/hosts site.yml`
 
 ## Variable Loading Order
+
+One of the most important things about ansible is its ability to configure variables to be used when provisioning a host. The two places we define variables are in the `group_vars` and `host_vars` directories. Ansible will look in these directories for variables when gathering facts during provisioning.
+
+When ansible loads the inventory file it will figure out what hosts are defined and what groups they belong to. Based on this configuration it will load the variables it finds from the vars directories in the project. Ansible will look for variables in the `host_vars` directory for the specified host and the `group_vars` directory for all groups the host belongs to. For example, if we have a host named `example` that belongs to the `webservers` group, ansible will load variables from `host_vars/example` and `group_vars/webservers`. You can also specify a directory instead of a file for the lookup, if that is the case ansible will load files from the directory in alphabetical order.
+
+It is important to know that ansible merges variables used in a playbook run for the host being targeted in a particular order. Ansible will first try to look for a variable in the `host_vars` directory for the specified host, then the `group_vars` file for the group(s) the host belongs to, then finally the `group_vars/all` file as a fallback. Using the example inventory file from earlier, the order of variable loading looks like this:
+
+```
+host_vars/example  # Highest Priority
+group_vars/webservers
+group_vars/prod
+group_vars/all  # Lowest Priority
+```
 
 ## Where Do I Put This Variable?
