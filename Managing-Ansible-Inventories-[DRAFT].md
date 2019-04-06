@@ -1,4 +1,4 @@
-We use [ansible](https://docs.ansible.com/ansible/latest/index.html) for provisioning our hosts for running systems needed for moodytunes. One purpose of this automation is to define variables for use by the applications running on the host. These variables will change based on the application and environment being provisioned, and as such it is important to know where to declare the variables loaded into ansible. This page documents the layout of our inventory and variable definitions to assist in managing our host inventories with ansible.
+We use [ansible](https://docs.ansible.com/ansible/latest/index.html) for provisioning our hosts. One purpose of this automation is to define variables for use by the applications running on the host. These variables might change based on the application and environment being provisioned, and as such it is important to know where to declare the variables loaded into ansible. This page documents the layout of our inventory and variable definitions to assist in managing our host inventories with ansible.
 
 TL;DR
 - Host specific variables go in `host_vars/{host}`
@@ -19,7 +19,7 @@ example
 webservers
 ```
 
-In this example inventory we've defined one host (example) and two groups (webservers and app.) We set some variables for ansible on the host (ansible_host and ansible_connection) that will be picked up by ansible when running a playbook using this inventory. We then assign the host to the `webservers` group, and assign the `webservers` group to the `prod` group. Groups can be nested in other groups, configurations defined in children groups will always override parent group definitions.
+In this example inventory we've defined one host (example) and two groups (webservers and app.) We set some variables for ansible on the host (ansible_host and ansible_connection) that will be picked up by ansible when running a playbook using this inventory. We then assign the host to the `webservers` group, and assign the `webservers` group to the `prod` group. Groups can be nested in other groups, please note that variables defined in child groups will always override their parent group definitions.
 
 The inventory file used by ansible can be set in the `ansible.cfg` file or passed as a command line argument: `ansible-playbook -i inventory/hosts site.yml`
 
@@ -38,9 +38,9 @@ group_vars/prod
 group_vars/all  # Lowest Priority
 ```
 
-## Where Do I Put This Variable?
+## Where Do I Store Variables?
 
-Generally speaking, you should place your variable in the most specific location for the purpose of the variable. In our inventory files, we designate the hosts to be included in the inventory along with an environment we are targeting and a matrix group comprised of the application and the env. This allows us to set general variables for an application, environment, and for a particular application in a particular environment. Consider this example:
+Generally speaking, you should place your variable in the most specific location for the purpose of the variable. In our inventory files, we designate the hosts to be included in the inventory along with an environment group we are targeting and a matrix group comprised of the application and the env. This allows us to set general variables for an application, environment, and for a particular application in a particular environment. Consider this example:
 
 ```
 moodytunes
@@ -61,7 +61,7 @@ group_vars/local
 group_vars/all  # Lowest Priority
 ```
 
-Variables defined in `host_vars/moodytunes` will be loaded across all environments (local, prod, qa, etc.) of moodytunes, variables defined in `group_vars/local` will be loaded across all applications provisioned in a local environment, and `group_vars/all` are loaded for everyone. The `group_vars/mtdj_local` is meant to define variables to be used in a local instance of moodytunes and would be different when provisioning an instance in another environment.
+Variables defined in `host_vars/moodytunes` will be loaded across all environments (local, prod, qa, etc.) of moodytunes, variables defined in `group_vars/local` will be loaded across all applications provisioned in a local environment, and `group_vars/all` are loaded for everyone. The `group_vars/mtdj_local` is meant to define variables to be used in a local instance of moodytunes and would be different when provisioning an instance of moodytunes in another environment.
 
 In short, try to ask yourself these questions:
 
