@@ -7,6 +7,23 @@ TL;DR
 
 ## Ansible Inventory
 
+Ansible uses an inventory system to know what hosts are to be provisioned and to set arguments/variables on a per host basis. You can also specify groups in the inventory and assign hosts to these groups to allow for greater control over the system you are running ansible against. Consider the following example:
+
+```
+# hosts.ini
+example ansible_host=192.168.10.10 ansible_connection=ssh
+
+[webservers]
+example
+
+[prod:children]
+webservers
+```
+
+In this example inventory we've defined one host (example) and two groups (webservers and prod.) We set some variables for ansible on the host (ansible_host and ansible_connection) that will be picked up by ansible when running a playbook using this inventory. We then assign the host to the `webservers` group, and assign the `webservers` group to the `prod` group. Groups can be nested in other groups, configurations defined in children groups will always override parent group definitions.
+
+The inventory file used by ansible can be set in the `ansible.cfg` file or passed as a command line argument: `ansible-playbook -i inventory/hosts site.yml`
+
 ## Variable Loading Order
 
 ## Where Do I Put This Variable?
