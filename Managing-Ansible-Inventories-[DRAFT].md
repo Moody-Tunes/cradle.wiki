@@ -39,3 +39,39 @@ group_vars/all  # Lowest Priority
 ```
 
 ## Where Do I Put This Variable?
+
+Generally speaking, you should place your variable in the most specific location for the purpose of the variable. In our inventory files, we designate the hosts to be included in the inventory along with an environment we are targeting and a matrix group comprised of the application and the env. This allows us to set general variables for an application, environment, and for a particular application in a particular environment. Consider this example:
+
+```
+moodytunes
+
+[mtdj_local]
+moodytunes
+
+[local:children]
+mtdj_local
+```
+
+We have one host here: moodytunes. This host belongs to the `mtdj_local` group and the `local` group. The order of variable loading would be
+
+```
+host_vars/moodytunes  # Highest Priority
+group_vars/mtdj_local
+group_vars/local
+group_vars/all  # Lowest Priority
+```
+
+Variables defined in `host_vars/moodytunes` will be loaded across all environments (local, prod, qa, etc.) of moodytunes, variables defined in `group_vars/local` will be loaded across all applications provisioned in a local environment, and `group_vars/all` are loaded for everyone. The `group_vars/mtdj_local` is meant to define variables to be used in a local instance of moodytunes and would be different when provisioning an instance in another environment.
+
+In short, try to ask yourself these questions:
+
+- Is this variable specific to a particular host?
+- Does this variable change from lower environments to higher environments?
+
+If the variable is specific to a host, but remains constant across environments, put it in `host_vars/`
+
+If the variable is specific to a host AND changes between environments, put it in `group_vars/{app}_{env}`
+
+If the variable is not specific to any host, but changes between on environment, put it in `group_vars/{env}`
+
+If the variable is not specific to any host AND it does not change between environments, put it in `group_vars/all`
