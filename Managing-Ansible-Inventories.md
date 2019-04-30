@@ -63,16 +63,14 @@ group_vars/all  # Lowest Priority
 ```
 
 Variables defined in `host_vars/moodytunes` will be loaded across every instance of moodytunes.
-- Put _generic_ configuration for the _moodytunes_ application here
 
 Variables defined in `group_vars/mtdj_local` will be loaded across every local instance of moodytunes 
-- Put _local_ configuration for the _moodytunes_ application here
 
 Variables defined in `group_vars/local` will be loaded across all applications provisioned in a local environment. 
-- Put _local_ configuration for _all_ applications here
 
- Finally, `group_vars/all` are for application/environment independent
-- Put _all_ configuration for _all_ applications here
+Variables defined in `group_vars/all` will be loaded for all applications/environments
+
+## Sumation
 
 In short, try to ask yourself these questions:
 
