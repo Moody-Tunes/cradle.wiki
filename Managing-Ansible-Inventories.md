@@ -34,7 +34,7 @@ It is important to know that ansible merges variables used in a playbook run for
 ```
 host_vars/example  # Highest Priority
 group_vars/webservers
-group_vars/prod
+group_vars/app
 group_vars/all  # Lowest Priority
 ```
 You can also specify a directory instead of a file for the lookup, if that is the case ansible will load files from the directory in alphabetical order.
