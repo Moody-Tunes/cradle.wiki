@@ -6,11 +6,11 @@ Reference:
 - https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu-18-04
 - https://www.digitalocean.com/community/tutorials/how-to-set-up-ssh-keys-on-ubuntu-1804
 
-### 1) Crate droplet instance
+#### 1) Create droplet instance
 
 Through the DigitalOcean console, create a new droplet for provisioning. Select the Ubuntu 18.04 x86 image to use for the virtual machine. The hostname should be set to `moodytunes-prod-#` with the id of the instance being created.
 
-### 2) Create ansible user
+#### 2) Create ansible user
 
 Once the instance is created, we'll need to create the user we login with to provision the machine. First, login to the machine using the root user for the IP address of the new instance. The password is emailed to the MoodyTunes infrasture email. You'll have to change the root password the first time you login. 
 
