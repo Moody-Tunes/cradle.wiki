@@ -6,7 +6,7 @@ Welcome to the cradle wiki!
 
 [Managing Ansible Inventories](https://github.com/Moody-Tunes/cradle/wiki/Managing-Ansible-Inventories)
 
-[Spinning Up Production Servers](https://example.com)
+[Spinning Up Production Servers](https://github.com/Moody-Tunes/cradle/wiki/Spinning-Up-Production-Server)
 
 ## 2. Security
 
