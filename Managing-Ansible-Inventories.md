@@ -75,10 +75,14 @@ Variables defined in `group_vars/all` will be loaded for all applications/enviro
 In short, try to ask yourself these questions:
 
 1) Is this variable specific to a particular host?
-- If so, put in `host_vars/{host}`
+- Put in `host_vars/{host}`
 
-2) Does this variable stay the same across all environments?
-- If so, put in `group_vars/all`
-
-3) Is this variable unique to an application, but differ from lower environments to higher environments?
+2) Is this variable unique to an application, but differ from lower environments to higher environments?
 - Put in `group_vars/{app_name}_{env}`
+
+3) Does this variable constant across applications, but differ from lower environments to higher environments?
+-  Put in `group_vars/{env}`
+
+4) If it doesn't fit any of the criteria above
+- Put in `group_vars/all`
+
