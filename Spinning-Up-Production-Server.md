@@ -20,7 +20,7 @@ Next, execute the following steps on the machine:
 
 This will create a user named `ansible` and add the user to the sudo group so they can execute privileged commands.
 
-### 3) Set SSH keys for instance
+#### 3) Set SSH keys for instance
 
 Since ansible uses ssh keys for sending commands to the target host, we'll need to configure the virtual machine to accept logins using ssh keys.
 
@@ -28,10 +28,10 @@ First, create an ssh keypair on the client machine (your laptop, for instance.) 
 
 Next, copy the ssh private key to the remote machine. This will add the key to the host `.ssh/authorized_keys` file so the user can login with their ssh key. You'll need to specify the newly created ssh key to send to the server with the `-i` option. The command would be `ssh-copy-id -i ~/.ssh/id_ansible.pub ansible@{{ Host IP Address }}`. You can verify this works by trying to ssh into the server using the newly created public key with ` ssh ansible@{{ Host IP Address }}. This should not require a password to login, as it uses the ssh key for authentication.
 
-### 4) Disable password authentication to server
+#### 4) Disable password authentication to server
 
 Now that we have setup ssh key authentication, we should disable password based authentication to prevent against brute-force password attacks. In the `/etc/ssh/sshd_config` file set the `PasswordAuthentication` variable to `no`. This will prevent password based ssh authentication and require ssh key pair authentication for logging into the server.
 
-### 5) Add instance to production inventory
+#### 5) Add instance to production inventory
 
 Once we've created a user for provisioning and added the ssh key for the user, we need to finally add the instance to our production inventory so it can be provisioned. Add the hostname as `moodytunes-prod-#` with the id of the instance provision, and the `ansible_host` value set to the IP address of the new instance. This host should be places under the `mtdj_prod` group. The `ansible_ssh_private_key_file` value should be set to the ssh private key generated for connecting to ansible (like `~/.ssh/id_ansible`)
