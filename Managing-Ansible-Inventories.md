@@ -75,7 +75,7 @@ Variables defined in `group_vars/all` will be loaded for all applications/enviro
 In short, try to ask yourself these questions:
 
 1) Is this variable specific to a particular host?
-- If so, put in the host vars
+- If so, put in `host_vars/{host}`
 
 2) Does this variable stay the same across all environments?
 - If so, put in `group_vars/all`
