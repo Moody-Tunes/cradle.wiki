@@ -34,4 +34,4 @@ Now that we have setup ssh key authentication, we should disable password based 
 
 #### 5) Add instance to production inventory
 
-Once we've created a user for provisioning and added the ssh key for the user, we need to finally add the instance to our production inventory so it can be provisioned. Add the hostname as `moodytunes-prod-#` with the id of the instance provision, and the `ansible_host` value set to the IP address of the new instance. This host should be places under the `mtdj_prod` group. The `ansible_ssh_private_key_file` value should be set to the ssh private key generated for connecting to ansible (like `~/.ssh/id_ansible`)
+Once we've created a user for provisioning and added the ssh key for the user, we need to finally add the instance to our production inventory so it can be provisioned. Add the hostname as `moodytunes` and the `ansible_host` value set to the IP address of the new instance. This host should be places under the `mtdj_prod` group. The `ansible_ssh_private_key_file` value should be set to the ssh private key generated for connecting to ansible (like `~/.ssh/id_ansible`)
