@@ -19,7 +19,7 @@ Reference:
 - https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu-18-04
 - https://www.digitalocean.com/community/tutorials/how-to-set-up-ssh-keys-on-ubuntu-1804
 
-### 1) Create droplet instance
+#### 1) Create droplet instance
 
 Through the DigitalOcean console, create a new droplet for provisioning. Select the Ubuntu 18.04 x86 image to use for the virtual machine. The hostname should be set to `moodytunes-prod-#` with the id of the instance being created.
 
