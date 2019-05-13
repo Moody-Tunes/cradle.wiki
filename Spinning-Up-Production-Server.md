@@ -4,7 +4,12 @@ This page will document the steps for creating a production instance of moodytun
 
 Regardless of the service used to host moodytunes, you'll still need to run ansible against it. Assuming you've followed the steps outlined in the doc, you should just need to enter
 
-`ansible-playbook -i inventory/prod --ask-become-pass --vault-password-file=.vault_password site.yml`
+```
+ansible-playbook \
+-i inventory/prod \
+--ask-become-pass \
+--vault-password-file=.vault_password site.yml
+```
 
 to start the provisioning process. You'll be prompted for the password set for the ansible user on the host.
 
