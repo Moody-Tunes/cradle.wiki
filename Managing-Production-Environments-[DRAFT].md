@@ -1,18 +1,18 @@
-This page will document how to use Amazon Web Services to deploy, monitor, and manage our production environments.
+This page will document how to use cloud services to deploy, monitor, and manage our production environments.
 
 ## Configuration
 
 1. Set DNS records for moodytunes
 
-2. Spin up an EC2 instance
+
+
+2. Spin up a virtual machine instance
 
 3. Configure ansible inventory for new instance
 
 ## Deployment
 
-*All deployments should take place on a dedicated server, not on a developer's laptop!* 
-
-1. Configure ssh access to EC2 instance
+1. Configure ssh access to cloud server instance
 
 2. Provision server with ansible
 
@@ -22,6 +22,5 @@ This page will document how to use Amazon Web Services to deploy, monitor, and m
 
 ## Monitoring
 
-[TODO]
-
+Ensure the new host is behaving as expected
 
