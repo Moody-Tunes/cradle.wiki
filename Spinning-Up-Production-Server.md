@@ -11,7 +11,7 @@ ansible-playbook \
 --vault-password-file=.vault_password site.yml
 ```
 
-to start the provisioning process. You'll be prompted for the password set for the ansible user on the host.
+to start the provisioning process. The vault password file should contain the password used when encrypting variables for the host through `ansible-vault`. You'll be prompted for the password set for the ansible user on the host.
 
 ## DigitalOcean
 
