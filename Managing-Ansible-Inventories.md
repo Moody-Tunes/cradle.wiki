@@ -3,7 +3,7 @@ We use [ansible](https://docs.ansible.com/ansible/latest/index.html) for provisi
 TL;DR
 - Host specific variables go in `host_vars/{host}`
 - Variables for a specific environment go in `group_vars/{env}`
-- Variables that differ between application environments go in `group_vars/{app}_{env}`
+- Variables that differ between host AND environment go in `group_vars/{app}_{env}`
 
 ## Ansible Inventory
 
