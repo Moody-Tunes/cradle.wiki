@@ -14,6 +14,13 @@ site.yml
 
 to start the provisioning process. The vault password file should contain the password used when encrypting variables for the host through `ansible-vault`. You'll be prompted for the password set for the ansible user on the host.
 
+This command is saved in the [deploy script](https://github.com/Moody-Tunes/cradle/blob/master/scripts/deploy.sh) file in the project `scripts/` directory. You can run it from the project root to deploy the MoodyTunes production application like so:
+
+```
+# Need to have virtual environment activated to run ansible
+(venv) bash scripts/deploy.sh
+```
+
 ## DigitalOcean
 
 Reference:
