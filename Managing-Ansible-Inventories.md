@@ -19,7 +19,7 @@ example
 webservers
 ```
 
-In this example inventory we've defined one host (`example`) and two groups (`webservers` and `app`) We set some variables for ansible on the host (`ansible_hos`t and `ansible_connection`) that will be picked up by ansible when running a playbook using this inventory. We then assign the host to the `webservers` group, and assign the `webservers` group to the `app` group. Groups can be nested in other groups by specify the `children` value for a group.
+In this example inventory we've defined one host (`example`) and two groups (`webservers` and `app`) We set some variables for ansible on the host (`ansible_host` and `ansible_connection`) that will be picked up by ansible when running a playbook using this inventory. We then assign the host to the `webservers` group, and assign the `webservers` group to the `app` group. Groups can be nested in other groups by specify the `children` value for a group.
 - Note that child group vars take precedence over their parent when ansible loads the variables for a host. Using the previous example, if we were to set a variable `foo` in for the group `webservers` and also define it for `app`, the value defined for `webservers` would be used. More on variable loading later.
 - Note also that ansible maintains a special group called `all`. As the name implies, it is a group that contains every host and group in the inventory. Variables defined for the `all` group can be used by any host defined in the inventory. These are the lowest priority values loaded and will be used only in the case they are not defined by any other host or group.
 
