@@ -78,7 +78,7 @@ moodytunes
 moodytunes
 
 [prod:children]
-mtdj_local
+mtdj_prod
 ```
 
 When using this inventory, the following variable definition files would be loaded:
