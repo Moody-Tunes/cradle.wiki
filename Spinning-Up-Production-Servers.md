@@ -51,7 +51,9 @@ Next, copy the ssh private key to the remote machine. This will add the key to t
 
 #### 4) Disable password authentication to server
 
-Now that we have setup ssh key authentication, we should disable password based authentication to prevent against brute-force password attacks. In the `/etc/ssh/sshd_config` file set the `PasswordAuthentication` variable to `no`. This will prevent password based ssh authentication and require ssh key pair authentication for logging into the server.
+Now that we have setup ssh key authentication, we should disable password based authentication to prevent against brute-force password attacks. In the `/etc/ssh/sshd_config` file set the `PasswordAuthentication` variable to `no`. This will prevent password based ssh authentication and require ssh key pair authentication for logging into the server. After you've edited the config file, you'll need to restart the ssh daemon to reload the config:
+
+`sudo systemctl restart sshd.service`
 
 #### 5) Setup SSL with LetsEncrypt
 
