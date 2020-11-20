@@ -6,7 +6,7 @@ Regardless of the service used to host moodytunes, you'll still need to run ansi
 
 ```
 ansible-playbook \
--i inventory/mtdj_prod \
+-i inventory/prod_mtdj \
 --ask-become-pass \
 --vault-password-file=.vault_password \
 mtdj.yml
