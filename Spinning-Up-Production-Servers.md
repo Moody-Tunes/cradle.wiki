@@ -47,7 +47,7 @@ Since ansible uses ssh keys for sending commands to the target host, we'll need 
 
 First, create an ssh keypair on the client machine (your laptop, for instance.) The command to generate a keypair is `ssh-keygen`. The file should be named something to denote this is the key the ansible user is meant to use, something like `id_ansible` would work.
 
-Next, copy the ssh private key to the remote machine. This will add the key to the host `.ssh/authorized_keys` file so the user can login with their ssh key. You'll need to specify the newly created ssh key to send to the server with the `-i` option. The command would be `ssh-copy-id -i ~/.ssh/id_ansible.pub ansible@{{ Host IP Address }}`. You can verify this works by trying to ssh into the server using the newly created public key with ` ssh ansible@{{ Host IP Address }}. This should not require a password to login, as it uses the ssh key for authentication.
+Next, copy the ssh public key to the remote machine. This will add the key to the host `.ssh/authorized_keys` file so the user can login with their ssh key. You'll need to specify the newly created ssh key to send to the server with the `-i` option. The command would be `ssh-copy-id -i ~/.ssh/id_ansible.pub ansible@{{ Host IP Address }}`. You can verify this works by trying to ssh into the server using the newly created public key with ` ssh ansible@{{ Host IP Address }}. This should not require a password to login, as it uses the ssh key for authentication.
 
 #### 4) Disable password authentication to server
 
