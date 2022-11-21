@@ -59,6 +59,14 @@ Now that we have setup ssh key authentication, we should disable password based 
 
 Once the server has been setup, we'll need to manually configure SSL certificates through LetsEncrypt. Fortunately, the process is relatively painless through the use of a package DigitalOcean provides for managing LetsEncrypt on a server. Follow this guide to setup LetsEncrypt with autorenew for the host: https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-18-04. Note that you don't need the package to manage redirects in the nginx configuration, we already have that setup through our ansible automation.
 
+As of writing, the domains that we would need a cert for are
+
+```
+moodytunes.us
+www.moodytunes.us
+admin.moodytunes.us
+```
+
 #### 6) Add instance to production inventory
 
 Once we've created a user for provisioning and added the ssh key for the user, we need to finally add the instance to our production inventory so it can be provisioned. Add the hostname as `moodytunes` and the `ansible_host` value set to the IP address of the new instance. This host should be places under the `mtdj_prod` group. The `ansible_ssh_private_key_file` value should be set to the ssh private key generated for connecting to ansible (like `~/.ssh/id_ansible`)
